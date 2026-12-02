@@ -1425,6 +1425,8 @@ class VitisBackend(ToolflowBackend):
         # for newer versions of the tools `XILINX_PATH` is an env var that Xilinx uses for their Vitis tool
         # and our library env var clobbers it causing xsct to fail when starting
         del os.environ['XILINX_PATH']
+        if 'MYVIVADO' in os.environ: 
+            del os.environ['MYVIVADO']
         rv = os.system('xsct {:s}'.format(xsct_tcl))
         if rv:
             raise Exception('xsct (Vitis) failed!')
