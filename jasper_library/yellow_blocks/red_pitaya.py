@@ -161,4 +161,13 @@ class red_pitaya(YellowBlock):
         tcl_cmds['pre_synth'] += ['make_wrapper -files [get_files [get_property directory [current_project]]/myproj.srcs/sources_1/bd/%s/%s.bd] -top' % (self.blkdesign, self.blkdesign)]
         tcl_cmds['pre_synth'] += ['add_files -norecurse [get_property directory [current_project]]/myproj.srcs/sources_1/bd/%s/hdl/%s_wrapper.vhd' % (self.blkdesign, self.blkdesign)]
         tcl_cmds['pre_synth'] += ['update_compile_order -fileset sources_1']
+ 
+        # TODO: hacky hack
+        # The red pitaya does not need dtbo files. However, an error is currently generated as the toolflow does not distinguish and searches for .xsa files anyway
+        # export hardware design xsa for software
+        tcl_cmds['post_bitgen'] = []
+        # TODO: $xsa_file comes from the backends class. Could re-write the path here but $xsa_file exists, use it instead.
+        # This then begs the question as to if there should be some sort of known tcl variables to check against
+        tcl_cmds['post_bitgen'] += ['write_hw_platform -fixed -include_bit -force -file $xsa_file']
+
         return tcl_cmds
